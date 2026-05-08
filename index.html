@@ -1,0 +1,502 @@
+cat > /home/claude/tablecloth.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosso Fuoco – Table Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --red: #C0392B;
+    --darkred: #8B1A1A;
+    --cream: #FAF5E9;
+    --gold: #C9A84C;
+    --dark: #1A0A00;
+    --border: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--dark);
+    width: 297mm;
+    min-height: 210mm;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  .tablecloth {
+    width: 100%;
+    min-height: 210mm;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 38px,
+        rgba(201,168,76,0.07) 38px,
+        rgba(201,168,76,0.07) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 38px,
+        rgba(201,168,76,0.07) 38px,
+        rgba(201,168,76,0.07) 40px
+      ),
+      var(--cream);
+    position: relative;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 0;
+  }
+
+  /* Ornate border */
+  .tablecloth::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 2.5px solid var(--gold);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .tablecloth::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(201,168,76,0.4);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px 60px 12px;
+    position: relative;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .header-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    max-width: 200px;
+  }
+  .header-divider .diamond {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  .restaurant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: 1px 1px 0 rgba(139,26,26,0.2);
+  }
+
+  .restaurant-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-flags {
+    font-size: 20px;
+    margin-top: 6px;
+    letter-spacing: 6px;
+  }
+
+  /* ── QR COLUMNS ── */
+  .qr-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 14px 10px 28px;
+  }
+  .qr-column.right {
+    padding: 10px 28px 10px 14px;
+  }
+
+  .qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qr-frame {
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--gold);
+    padding: 6px;
+    background: white;
+    position: relative;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.12);
+  }
+  .qr-frame::before, .qr-frame::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--red);
+    border-style: solid;
+  }
+  .qr-frame::before {
+    top: -3px; left: -3px;
+    border-width: 2px 0 0 2px;
+  }
+  .qr-frame::after {
+    bottom: -3px; right: -3px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .qr-frame canvas, .qr-frame img {
+    width: 88px !important;
+    height: 88px !important;
+    display: block;
+  }
+
+  .qr-flag {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .qr-lang {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .qr-scan {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* ── CENTER INFO ── */
+  .center-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px 30px;
+    gap: 16px;
+    min-width: 240px;
+  }
+
+  .flame-icon {
+    font-size: 28px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(192,57,43,0.4));
+  }
+
+  .info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .info-label {
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .info-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--dark);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .ornament-center {
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 8px;
+    opacity: 0.6;
+  }
+
+  .center-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+    font-size: 10px;
+    color: var(--dark);
+  }
+  .hours-grid span:nth-child(odd) {
+    text-align: right;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ── PIZZA IMAGE BOTTOM RIGHT ── */
+  .pizza-container {
+    grid-column: 3;
+    grid-row: 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0 28px 22px 0;
+    position: relative;
+  }
+
+  .pizza-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+  }
+
+  .pizza-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(201,168,76,0.5);
+  }
+
+  .pizza-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(192,57,43,0.25), 0 0 0 6px rgba(201,168,76,0.1);
+  }
+
+  .pizza-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--red);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 7px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 6px;
+    border-radius: 20px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 8px 60px 22px;
+  }
+
+  .footer-text {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .bottom-ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .bottom-ornament .line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* Left QR column layout fix */
+  .qr-column.left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .qr-column.right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .center-info {
+    grid-column: 2;
+    grid-row: 2;
+  }
+</style>
+</head>
+<body>
+<div class="tablecloth">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-divider">
+      <span class="line"></span>
+      <span class="diamond">✦ ✦ ✦</span>
+      <span class="line"></span>
+    </div>
+    <div class="restaurant-name">Rosso Fuoco</div>
+    <div class="restaurant-subtitle">Ristorante · Cucina Italiana &amp; Cinese</div>
+    <div class="header-flags">🇮🇹 🇬🇧 🇫🇷 🇨🇳</div>
+    <div class="header-divider" style="margin-top:10px;margin-bottom:0">
+      <span class="line"></span>
+      <span class="diamond">✦ ✦ ✦</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <!-- LEFT QR COLUMN: Italian + English -->
+  <div class="qr-column left">
+
+    <div class="qr-card">
+      <div class="qr-flag">🇮🇹</div>
+      <div class="qr-frame" id="qr-it"></div>
+      <div class="qr-lang">Italiano</div>
+      <div class="qr-scan">Scansiona il menù</div>
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-flag">🇬🇧</div>
+      <div class="qr-frame" id="qr-en"></div>
+      <div class="qr-lang">English</div>
+      <div class="qr-scan">Scan for menu</div>
+    </div>
+
+  </div>
+
+<!-- CENTER INFO -->
+
+  <div class="center-divider"></div>
+
+    <div class="info-block">
+      <div class="info-label">Indirizzo · Address</div>
+      <div class="info-text">Via Primo Settembre, 27<br>50145 Firenze FI, Italia</div>
+    </div>
+
+    <div class="ornament-center">— ✦ —</div>
+
+    <div class="info-block">
+      <div class="info-label">Telefono · Phone</div>
+      <div class="info-text">+39 055 936 1547</div>
+    </div>
+
+    <div class="center-divider"></div>
+
+    <div class="info-block">
+      <div class="info-label">Orari · Hours</div>
+      <div class="hours-grid">
+        <span>Lun–Ven</span><span>12:00 – 15:00</span>
+        <span>Mon–Fri</span><span>18:30 – 23:00</span>
+        <span>Sab–Dom</span><span>12:00 – 23:30</span>
+      </div>
+    </div>
+
+    <div class="center-divider"></div>
+    <div class="flame-icon" style="font-size:16px; opacity:0.5;">🍕 🍜 🍷</div>
+  </div>
+
+  <!-- RIGHT QR COLUMN: French + Chinese -->
+  <div class="qr-column right">
+
+    <div class="qr-card">
+      <div class="qr-flag">🇫🇷</div>
+      <div class="qr-frame" id="qr-fr"></div>
+      <div class="qr-lang">Français</div>
+      <div class="qr-scan">Scanner le menu</div>
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-flag">🇨🇳</div>
+      <div class="qr-frame" id="qr-zh"></div>
+      <div class="qr-lang">中文</div>
+      <div class="qr-scan">扫描查看菜单</div>
+    </div>
+
+  </div>
+
+  <!-- PIZZA IMAGE BOTTOM RIGHT -->
+  <div class="pizza-container">
+    <div class="pizza-wrap">
+      <img class="pizza-img" id="pizza-img" alt="Pizza Rosso Fuoco" src="">
+      <div class="pizza-badge">Fatto in casa</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="bottom-ornament">
+      <span class="line"></span>
+      <span style="color:var(--gold); font-size:12px;">✦</span>
+      <span class="line"></span>
+    </div>
+    <div class="footer-text">Buon Appetito &nbsp;·&nbsp; Enjoy your meal &nbsp;·&nbsp; Bon Appétit &nbsp;·&nbsp; 祝您用餐愉快</div>
+  </div>
+
+</div>
+
+<script>
+// Pizza image
+const pizzaB64 = "PIZZA_B64_PLACEHOLDER";
+document.getElementById('pizza-img').src = 'data:image/jpeg;base64,' + pizzaB64;
+
+// QR codes — each points to a unique language anchor/URL
+const qrConfigs = [
+  { id: 'qr-it', text: 'https://rossofuoco.it/menu?lang=it', color: '#C0392B' },
+  { id: 'qr-en', text: 'https://rossofuoco.it/menu?lang=en', color: '#1A3A8B' },
+  { id: 'qr-fr', text: 'https://rossofuoco.it/menu?lang=fr', color: '#003189' },
+  { id: 'qr-zh', text: 'https://rossofuoco.it/menu?lang=zh', color: '#D4000D' },
+];
+
+qrConfigs.forEach(cfg => {
+  new QRCode(document.getElementById(cfg.id), {
+    text: cfg.text,
+    width: 88,
+    height: 88,
+    colorDark: cfg.color,
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+});
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Created"
